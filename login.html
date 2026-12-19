@@ -1,1 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineVault | Login</title>
 
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #090909;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+    background: #151515;
+    padding: 30px 24px;
+    border-radius: 15px;
+    border: 1px solid #333;
+}
+
+.logo {
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    color: #e50914;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+.tabs {
+    display: flex;
+    margin-bottom: 25px;
+}
+
+.tabs button {
+    width: 50%;
+    padding: 12px;
+    border: none;
+    background: #252525;
+    color: white;
+    cursor: pointer;
+}
+
+.tabs button.active {
+    background: #e50914;
+}
+
+label {
+    display: block;
+    margin: 14px 0 7px;
+    color: #ddd;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    background: #222;
+    border: 1px solid #444;
+    border-radius: 7px;
+    color: white;
+    outline: none;
+}
+
+.submit {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    background: #e50914;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.note {
+    color: #888;
+    text-align: center;
+    font-size: 12px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">CINEVAULT</div>
+    <p class="subtitle">Your movie world starts here.</p>
+
+    <div class="tabs">
+        <button id="loginTab" class="active" onclick="showLogin()">Login</button>
+        <button id="registerTab" onclick="showRegister()">Register</button>
+    </div>
+
+    <form onsubmit="showNotice(event)">
+        <div id="nameField" style="display:none;">
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your name">
+        </div>
+
+        <label>Email Address</label>
+        <input type="email" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" placeholder="Enter your password" required>
+
+        <button class="submit" id="submitButton" type="submit">
+            Login
+        </button>
+    </form>
+
+    <p class="note" id="notice">
+        Account system is not connected yet.
+    </p>
+
+</div>
+
+<script>
+function showLogin() {
+    document.getElementById("nameField").style.display = "none";
+    document.getElementById("submitButton").innerText = "Login";
+    document.getElementById("loginTab").classList.add("active");
+    document.getElementById("registerTab").classList.remove("active");
+}
+
+function showRegister() {
+    document.getElementById("nameField").style.display = "block";
+    document.getElementById("submitButton").innerText = "Create Account";
+    document.getElementById("registerTab").classList.add("active");
+    document.getElementById("loginTab").classList.remove("active");
+}
+
+function showNotice(event) {
+    event.preventDefault();
+    document.getElementById("notice").innerText =
+        "This is a preview. Account registration is not connected yet.";
+}
+</script>
+
+</body>
+</html>

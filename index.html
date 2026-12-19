@@ -12,9 +12,7 @@ header{background:#151515;padding:15px 5%;display:flex;align-items:center;justif
 nav,.auth-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 nav a{color:#fff;text-decoration:none;font-size:14px}
 button{cursor:pointer;border:0;border-radius:5px;padding:10px 13px;font-weight:bold}
-button:disabled{opacity:.5;cursor:not-allowed}
-.red{background:#e50914;color:white}
-.dark{background:#292929;color:white;border:1px solid #555}
+.red{background:#e50914;color:white}.dark{background:#292929;color:white;border:1px solid #555}
 .account-name{font-size:12px;color:#ddd;max-width:120px;overflow:hidden;text-overflow:ellipsis}
 .hero{padding:55px 5%;background:linear-gradient(90deg,#300000,#111)}
 .hero h1{font-size:clamp(30px,6vw,48px);margin-bottom:12px}
@@ -27,33 +25,27 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .movies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 5%}
 .movie{background:#181818;border-radius:8px;overflow:hidden;cursor:pointer}
 .poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:#222;display:block}
-.movie-info{padding:11px}
-.movie-info h3{font-size:14px;line-height:1.4}
+.movie-info{padding:11px}.movie-info h3{font-size:14px;line-height:1.4}
 .movie-info p{font-size:12px;color:#aaa;margin-top:7px}
 .rating{color:#f5c518!important}
 .status{grid-column:1/-1;text-align:center;color:#aaa;padding:30px}
 .load-more{display:block;margin:24px auto;background:#e50914;color:white}
+.anime-feature{margin:0 5%;padding:18px;background:#181818;border:1px solid #333;border-radius:10px}
+.anime-feature h3{margin-bottom:8px}.anime-feature p{color:#bbb;line-height:1.5;margin:8px 0 14px}
+.trailer-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000;display:block}
 .modal{display:none;position:fixed;inset:0;background:#000d;z-index:30;overflow:auto;padding:15px}
 .modal-content,.form-box{max-width:650px;margin:25px auto;background:#181818;border-radius:10px;overflow:hidden}
 .modal-backdrop{width:100%;max-height:260px;object-fit:cover;background:#222}
-.modal-body,.form-box{padding:20px}
-.modal-body h2{margin:12px 0}
+.modal-body,.form-box{padding:20px}.modal-body h2{margin:12px 0}
 .modal-body p{color:#ccc;line-height:1.5;margin:12px 0}
 .close{float:right;background:#e50914;color:#fff}
 .form-box{max-width:430px;margin:7vh auto;border:1px solid #333}
 .form-box h2{margin:8px 0}
 .form-box label{display:block;margin:12px 0 6px;font-size:13px}
 .form-box input{width:100%;padding:12px;background:#101010;border:1px solid #444;border-radius:5px;color:white}
-.form-actions{display:flex;gap:9px;margin-top:16px}
-.form-actions button{flex:1}
+.form-actions{display:flex;gap:9px;margin-top:16px}.form-actions button{flex:1}
 .message{color:#f5c518;font-size:13px;line-height:1.5;margin-top:12px;min-height:18px}
-.switch{font-size:13px;color:#bbb;margin-top:12px}
-.switch button{background:none;color:#ff525b;text-decoration:underline;padding:0}
-.watch-area{margin-top:25px;padding-top:18px;border-top:1px solid #333}
-.watch-area h3{margin-bottom:12px}
-.watch-area select{width:100%;padding:12px;background:#222;color:white;border:1px solid #555;border-radius:5px;margin:12px 0}
-#cinePlayer{width:100%;max-height:350px;background:#000;border-radius:7px;margin-top:12px}
-.download-link{display:inline-block;background:#e50914;color:white;text-decoration:none;padding:11px 15px;border-radius:5px;margin-top:12px;font-size:13px;font-weight:bold}
+.switch{font-size:13px;color:#bbb;margin-top:12px}.switch button{background:none;color:#ff525b;text-decoration:underline;padding:0}
 footer{text-align:center;padding:30px 15px;background:#151515;color:#888;margin-top:40px}
 footer p{font-size:12px;margin-top:9px}
 @media(min-width:700px){.movies{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
@@ -61,936 +53,243 @@ footer p{font-size:12px;margin-top:9px}
 </style>
 </head>
 <body>
-
 <header>
 <div class="logo">CINEVAULT</div>
-<nav>
-<a href="#">Home</a>
-<a href="#movies">Movies</a>
-<a href="#categories">Categories</a>
-<a href="#watchlistSection">My Watchlist</a>
-</nav>
+<nav><a href="#">Home</a><a href="#movies">Movies</a><a href="#categories">Categories</a><a href="#watchlistSection">My Watchlist</a></nav>
 <div class="auth-actions" id="authActions">
 <button class="dark" onclick="openAuth('login')">Log in</button>
 <button class="red" onclick="openAuth('signup')">Sign up</button>
 </div>
 </header>
-
 <section class="hero">
-<h1>Your Movie Universe.</h1>
-<p>Discover movies, anime and television series.</p>
+<h1>Your Movie Universe.</h1><p>Discover movies, anime and television series.</p>
 <input class="search" id="search" placeholder="Search movies and TV shows...">
 </section>
-
 <h2 class="section-title" id="categories">Explore Genres</h2>
 <div class="categories" id="categoriesList">
-<button class="active" data-id="all">All</button>
-<button data-id="28">Action</button>
-<button data-id="12">Adventure</button>
-<button data-id="16">Animation</button>
-<button data-id="35">Comedy</button>
-<button data-id="18">Drama</button>
-<button data-id="27">Horror</button>
-<button data-id="10749">Romance</button>
-<button data-id="878">Sci-Fi</button>
-<button data-id="53">Thriller</button>
+<button class="active" data-id="all">All</button><button data-id="28">Action</button><button data-id="12">Adventure</button><button data-id="16">Animation</button><button data-id="35">Comedy</button><button data-id="18">Drama</button><button data-id="27">Horror</button><button data-id="10749">Romance</button><button data-id="878">Sci-Fi</button><button data-id="53">Thriller</button>
 </div>
-
 <h2 class="section-title" id="movies">Discover</h2>
-<div class="toggle">
-<button class="active" id="movieTab">Movies</button>
-<button id="tvTab">TV Shows</button>
-</div>
-<div class="movies" id="movieList">
-<div class="status">Loading...</div>
-</div>
+<div class="toggle"><button class="active" id="movieTab">Movies</button><button id="tvTab">TV Shows</button></div>
+<div class="movies" id="movieList"><div class="status">Loading...</div></div>
 <button class="load-more" id="loadMore">Load More</button>
-
-<section id="watchlistSection">
-<h2 class="section-title">My Watchlist</h2>
-<div class="movies" id="watchlistList">
-<div class="status">Log in to see your saved titles.</div>
+<section id="animeSpotlight">
+<h2 class="section-title">Anime Spotlight</h2>
+<div class="anime-feature">
+<h3>Black Clover — Season 2 Trailer</h3>
+<p>Watch the trailer for Black Clover on YouTube.</p>
+<iframe class="trailer-frame" src="https://www.youtube-nocookie.com/embed/Ln_imebEmAQ" title="Black Clover Season 2 trailer" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 </section>
-
-<!-- MOVIE DETAILS -->
-<div class="modal" id="modal">
-<div class="modal-content">
+<section id="watchlistSection">
+<h2 class="section-title">My Watchlist</h2>
+<div class="movies" id="watchlistList"><div class="status">Log in to see your saved titles.</div></div>
+</section>
+<div class="modal" id="modal"><div class="modal-content">
 <img class="modal-backdrop" id="detailImage" alt="">
-<div class="modal-body">
-<button class="close" onclick="closeModal()">Close</button>
-<h2 id="detailTitle"></h2>
-<p id="detailRating"></p>
-<p id="detailOverview"></p>
-<p id="detailDate"></p>
-
-<button class="red" id="watchlistButton">Add to Watchlist</button>
-<p class="message" id="watchlistMessage"></p>
-
-<!-- WATCH NOW PLAYER -->
-<div class="watch-area" id="watchArea">
-<h3>Watch on CineVault</h3>
-<p id="watchMessage" style="color:#aaa;font-size:13px">
-Checking video availability...
-</p>
-
-<select id="episodeSelect" style="display:none"></select>
-
-<video id="cinePlayer" controls playsinline preload="metadata" style="display:none"></video>
-
-<a id="downloadVideo" class="download-link" href="#" download style="display:none">
-Download Video
-</a>
-</div>
-
-</div>
-</div>
-</div>
-
-<!-- LOGIN AND SIGNUP -->
-<div class="modal" id="authModal">
-<div class="form-box">
+<div class="modal-body"><button class="close" onclick="closeModal()">Close</button>
+<h2 id="detailTitle"></h2><p id="detailRating"></p><p id="detailOverview"></p><p id="detailDate"></p>
+<button class="red" id="watchlistButton">Add to Watchlist</button><p class="message" id="watchlistMessage"></p>
+</div></div></div>
+<div class="modal" id="authModal"><div class="form-box">
 <button class="close" onclick="closeAuth()">Close</button>
 <h2 id="authHeading">Welcome back</h2>
-<p id="authSubtext" style="color:#aaa;font-size:13px;margin:8px 0 15px">
-Log in to CineVault.
-</p>
-
+<p id="authSubtext" style="color:#aaa;font-size:13px;margin:8px 0 15px">Log in to CineVault.</p>
 <form id="authForm">
-<div id="nameField" style="display:none">
-<label for="displayName">Display name</label>
-<input id="displayName" maxlength="40" autocomplete="nickname">
-</div>
-
-<label for="authEmail">Email address</label>
-<input id="authEmail" type="email" required autocomplete="email">
-
-<label for="authPassword">Password</label>
-<input id="authPassword" type="password" minlength="6" required autocomplete="current-password">
-
-<div class="form-actions">
-<button class="red" id="authSubmit">Log in</button>
-<button class="dark" type="button" onclick="closeAuth()">Cancel</button>
-</div>
+<div id="nameField" style="display:none"><label for="displayName">Display name</label><input id="displayName" maxlength="40" autocomplete="nickname"></div>
+<label for="authEmail">Email address</label><input id="authEmail" type="email" required autocomplete="email">
+<label for="authPassword">Password</label><input id="authPassword" type="password" minlength="6" required autocomplete="current-password">
+<div class="form-actions"><button class="red" id="authSubmit">Log in</button><button class="dark" type="button" onclick="closeAuth()">Cancel</button></div>
 </form>
-
-<p class="message" id="authMessage"></p>
-<p class="switch" id="switchMode"></p>
-</div>
-</div>
-
-<!-- PROFILE -->
-<div class="modal" id="profileModal">
-<div class="form-box">
-<button class="close" onclick="closeProfile()">Close</button>
-<h2>Your CineVault profile</h2>
-<label for="profileName">Display name</label>
-<input id="profileName" maxlength="40">
+<p class="message" id="authMessage"></p><p class="switch" id="switchMode"></p>
+</div></div>
+<div class="modal" id="profileModal"><div class="form-box">
+<button class="close" onclick="closeProfile()">Close</button><h2>Your CineVault profile</h2>
+<label for="profileName">Display name</label><input id="profileName" maxlength="40">
 <p class="message" id="profileMessage"></p>
-<div class="form-actions">
-<button class="red" onclick="saveProfile()">Save profile</button>
-<button class="dark" onclick="signOut()">Log out</button>
-</div>
-</div>
-</div>
-
-<footer>
-<h3 class="logo">CINEVAULT</h3>
-<p>Your Movie Universe.</p>
-<p>Movie information and images provided by TMDB.</p>
-<p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
-<p>© 2026 CineVault. All rights reserved.</p>
-</footer>
-
+<div class="form-actions"><button class="red" onclick="saveProfile()">Save profile</button><button class="dark" onclick="signOut()">Log out</button></div>
+</div></div>
+<footer><h3 class="logo">CINEVAULT</h3><p>Your Movie Universe.</p><p>Movie information and images provided by TMDB.</p><p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p><p>© 2026 CineVault. All rights reserved.</p></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 const API="https://ljhtufxwuxtkpxjacydc.supabase.co/functions/v1/tmdb-catalog";
-const IMAGE="https://image.tmdb.org/t/p/w500";
-const BACKDROP="https://image.tmdb.org/t/p/w1280";
-
+const IMAGE="https://image.tmdb.org/t/p/w500",BACKDROP="https://image.tmdb.org/t/p/w1280";
 const SUPABASE_URL="https://ljhtufxwuxtkpxjacydc.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_GmYp6kuh9l27RAXJ7_T-BA_B5BNk9rH";
-
-const db=window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_PUBLISHABLE_KEY
-);
-
-let currentType="movie";
-let currentPage=1;
-let currentGenre="all";
-let currentQuery="";
-let loading=false;
-let authMode="login";
-let currentUser=null;
-let currentTitle=null;
-
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let currentType="movie",currentPage=1,currentGenre="all",currentQuery="",loading=false,authMode="login",currentUser=null,currentTitle=null;
 const list=document.getElementById("movieList");
 
-// VIDEO PLAYER ELEMENTS
-const player=document.getElementById("cinePlayer");
-const watchMessage=document.getElementById("watchMessage");
-const episodeSelect=document.getElementById("episodeSelect");
-const downloadVideo=document.getElementById("downloadVideo");
-
-let availableVideos=[];
-
 async function getData(params){
-const r=await fetch(API+"?"+new URLSearchParams(params));
-if(!r.ok)throw Error("Unable to load catalogue.");
-return r.json();
+ const r=await fetch(API+"?"+new URLSearchParams(params));
+ if(!r.ok)throw Error("Unable to load catalogue.");
+ return r.json();
 }
-
-function titleName(x){
-return x.title||x.name||"Untitled";
-}
-
+function titleName(x){return x.title||x.name||"Untitled";}
 function cardFor(item,watch=false){
-const card=document.createElement("div");
-card.className="movie";
-
-const poster=item.poster_path?IMAGE+item.poster_path:"";
-
-card.innerHTML=`
-<img class="poster" alt="" loading="lazy">
-<div class="movie-info">
-<h3></h3>
-<p></p>
-<p class="rating"></p>
-${watch?'<button class="dark removeBtn" style="margin-top:10px;width:100%">Remove</button>':""}
-</div>`;
-
-card.querySelector("img").src=poster;
-card.querySelector("h3").textContent=titleName(item);
-
-card.querySelector(".movie-info p").textContent=
-item.release_date||item.first_air_date||"Release date unavailable";
-
-card.querySelector(".rating").textContent=
-"★ "+Number(item.average_rating??item.vote_average??0).toFixed(1)+"/10";
-
-card.onclick=()=>showDetails(
-item.tmdb_id||item.id,
-item.media_type||currentType
-);
-
-if(watch){
-card.querySelector(".removeBtn").onclick=async e=>{
-e.stopPropagation();
-await changeWatchlist("remove",item);
-};
+ const card=document.createElement("div");card.className="movie";
+ const poster=item.poster_path?IMAGE+item.poster_path:"";
+ card.innerHTML=`<img class="poster" alt="" loading="lazy"><div class="movie-info"><h3></h3><p></p><p class="rating"></p>${watch?'<button class="dark removeBtn" style="margin-top:10px;width:100%">Remove</button>':""}</div>`;
+ card.querySelector("img").src=poster;
+ card.querySelector("h3").textContent=titleName(item);
+ card.querySelector(".movie-info p").textContent=item.release_date||item.first_air_date||"Release date unavailable";
+ card.querySelector(".rating").textContent="★ "+Number(item.average_rating??item.vote_average??0).toFixed(1)+"/10";
+ card.onclick=()=>showDetails(item.tmdb_id||item.id,item.media_type||currentType);
+ if(watch)card.querySelector(".removeBtn").onclick=async e=>{e.stopPropagation();await changeWatchlist("remove",item);};
+ return card;
 }
-
-return card;
-}
-
 function renderMovies(items,append=false){
-if(!append)list.innerHTML="";
-
-if(!items.length&&!append){
-list.innerHTML='<div class="status">No results found.</div>';
-return;
+ if(!append)list.innerHTML="";
+ if(!items.length&&!append){list.innerHTML='<div class="status">No results found.</div>';return;}
+ items.forEach(x=>list.appendChild(cardFor(x)));
 }
-
-items.forEach(x=>list.appendChild(cardFor(x)));
-}
-
 async function loadMovies(append=false){
-if(loading)return;
-loading=true;
-
-if(!append){
-currentPage=1;
-list.innerHTML='<div class="status">Loading...</div>';
+ if(loading)return;loading=true;
+ if(!append){currentPage=1;list.innerHTML='<div class="status">Loading...</div>';}
+ try{
+  const data=currentQuery?await getData({action:"search",query:currentQuery,type:currentType,page:currentPage}):await getData({action:"popular",type:currentType,page:currentPage});
+  let results=data.results||[];
+  if(currentGenre!=="all")results=results.filter(x=>(x.genre_ids||[]).includes(Number(currentGenre)));
+  renderMovies(results,append);
+ }catch(e){if(!append)list.innerHTML='<div class="status">Could not load movies. Try again.</div>';console.error(e);}
+ finally{loading=false;}
 }
-
-try{
-const data=currentQuery
-?await getData({
-action:"search",
-query:currentQuery,
-type:currentType,
-page:currentPage
-})
-:await getData({
-action:"popular",
-type:currentType,
-page:currentPage
-});
-
-let results=data.results||[];
-
-if(currentGenre!=="all"){
-results=results.filter(x=>
-(x.genre_ids||[]).includes(Number(currentGenre))
-);
-}
-
-renderMovies(results,append);
-
-}catch(e){
-if(!append){
-list.innerHTML='<div class="status">Could not load movies. Try again.</div>';
-}
-console.error(e);
-}finally{
-loading=false;
-}
-}
-
-// OPEN TITLE DETAILS
 async function showDetails(id,type=currentType){
-try{
-const d=await getData({
-action:"details",
-id,
-type
-});
-
-currentTitle={
-id:Number(d.id||id),
-type,
-name:titleName(d),
-overview:d.overview||"",
-poster_path:d.poster_path||null,
-backdrop_path:d.backdrop_path||null,
-release_date:d.release_date||d.first_air_date||null,
-rating:Number(d.vote_average||0)
-};
-
-document.getElementById("detailTitle").textContent=titleName(d);
-
-document.getElementById("detailRating").textContent=
-"★ "+Number(d.vote_average||0).toFixed(1)+"/10";
-
-document.getElementById("detailOverview").textContent=
-d.overview||"No description available.";
-
-document.getElementById("detailDate").textContent=
-"Release: "+(d.release_date||d.first_air_date||"Unknown");
-
-document.getElementById("detailImage").src=
-d.backdrop_path?BACKDROP+d.backdrop_path:"";
-
-document.getElementById("watchlistMessage").textContent="";
-document.getElementById("watchlistButton").textContent="Add to Watchlist";
-
-document.getElementById("modal").style.display="block";
-
-await loadVideoAssets();
-
-if(currentUser)await checkSaved();
-
-}catch(e){
-console.error(e);
-alert("Could not load details. Try again.");
+ try{
+  const d=await getData({action:"details",id,type});
+  currentTitle={id:Number(d.id||id),type,name:titleName(d),overview:d.overview||"",poster_path:d.poster_path||null,backdrop_path:d.backdrop_path||null,release_date:d.release_date||d.first_air_date||null,rating:Number(d.vote_average||0)};
+  document.getElementById("detailTitle").textContent=titleName(d);
+  document.getElementById("detailRating").textContent="★ "+Number(d.vote_average||0).toFixed(1)+"/10";
+  document.getElementById("detailOverview").textContent=d.overview||"No description available.";
+  document.getElementById("detailDate").textContent="Release: "+(d.release_date||d.first_air_date||"Unknown");
+  document.getElementById("detailImage").src=d.backdrop_path?BACKDROP+d.backdrop_path:"";
+  document.getElementById("watchlistMessage").textContent="";
+  document.getElementById("watchlistButton").textContent="Add to Watchlist";
+  document.getElementById("modal").style.display="block";
+  if(currentUser)await checkSaved();
+ }catch(e){alert("Could not load details. Try again.");}
 }
-}
+function closeModal(){document.getElementById("modal").style.display="none";}
+document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeModal();};
 
-// LOAD AVAILABLE VIDEOS
-async function loadVideoAssets(){
-
-if(!currentTitle)return;
-
-player.pause();
-player.removeAttribute("src");
-player.load();
-
-player.style.display="none";
-episodeSelect.style.display="none";
-downloadVideo.style.display="none";
-
-watchMessage.textContent="Checking available videos...";
-availableVideos=[];
-
-try{
-
-// Find published videos belonging to this TMDB title.
-const {data,error}=await db
-.from("media_assets")
-.select("id,asset_type,season_number,episode_number,label,storage_path,mime_type,titles!inner(tmdb_id,media_type)")
-.eq("titles.tmdb_id",currentTitle.id)
-.eq("titles.media_type",currentTitle.type)
-.eq("is_published",true)
-.order("season_number",{ascending:true})
-.order("episode_number",{ascending:true});
-
-if(error)throw error;
-
-if(!data||data.length===0){
-watchMessage.textContent="No video available yet. Check back later.";
-return;
-}
-
-availableVideos=data;
-
-if(data.length>1){
-
-episodeSelect.innerHTML="";
-
-data.forEach((asset,index)=>{
-
-const option=document.createElement("option");
-option.value=index;
-
-option.textContent=asset.label||
-(asset.asset_type==="episode"
-?`Season ${asset.season_number} - Episode ${asset.episode_number}`
-:asset.asset_type.toUpperCase());
-
-episodeSelect.appendChild(option);
-
-});
-
-episodeSelect.style.display="block";
-
-episodeSelect.onchange=()=>{
-playVideo(Number(episodeSelect.value));
-};
-
-}
-
-watchMessage.textContent="Video available. Enjoy watching!";
-
-playVideo(0);
-
-}catch(error){
-
-console.error("Video loading error:",error);
-
-watchMessage.textContent="Unable to load video. Please try again.";
-
-}
-}
-
-// PLAY SELECTED VIDEO
-function playVideo(index){
-
-const asset=availableVideos[index];
-
-if(!asset)return;
-
-const {data}=db.storage
-.from("cinevault-movies")
-.getPublicUrl(asset.storage_path);
-
-const videoURL=data.publicUrl;
-
-player.src=videoURL;
-player.style.display="block";
-player.load();
-
-downloadVideo.href=videoURL;
-downloadVideo.style.display="inline-block";
-downloadVideo.setAttribute(
-"download",
-asset.label||"cinevault-video"
-);
-
-player.play().catch(()=>{});
-
-}
-
-// CLOSE DETAILS AND STOP VIDEO
-function closeModal(){
-
-player.pause();
-player.removeAttribute("src");
-player.load();
-
-player.style.display="none";
-episodeSelect.style.display="none";
-downloadVideo.style.display="none";
-
-document.getElementById("modal").style.display="none";
-
-}
-
-document.getElementById("modal").onclick=e=>{
-if(e.target.id==="modal")closeModal();
-};
-
-// WATCHLIST
 async function checkSaved(){
-
-if(!currentUser||!currentTitle)return;
-
-const {data,error}=await db
-.from("watchlist")
-.select("title_id,titles!inner(tmdb_id,media_type)")
-.eq("user_id",currentUser.id)
-.eq("titles.tmdb_id",currentTitle.id)
-.eq("titles.media_type",currentTitle.type)
-.maybeSingle();
-
-if(!error&&data){
-document.getElementById("watchlistButton").textContent=
-"Remove from Watchlist";
+ if(!currentUser||!currentTitle)return;
+ const {data,error}=await db.from("watchlist").select("title_id,titles!inner(tmdb_id,media_type)").eq("user_id",currentUser.id).eq("titles.tmdb_id",currentTitle.id).eq("titles.media_type",currentTitle.type).maybeSingle();
+ if(!error&&data)document.getElementById("watchlistButton").textContent="Remove from Watchlist";
 }
-
-}
-
 async function changeWatchlist(action,item=currentTitle){
-
-const msg=document.getElementById("watchlistMessage");
-
-if(!currentUser){
-msg.textContent="Please log in first.";
-openAuth("login");
-return;
+ const msg=document.getElementById("watchlistMessage");
+ if(!currentUser){msg.textContent="Please log in first.";openAuth("login");return;}
+ if(!item)return;
+ const btn=document.getElementById("watchlistButton");if(btn)btn.disabled=true;
+ if(msg)msg.textContent="Saving...";
+ try{
+  const {data,error}=await db.functions.invoke("watchlist-manager",{body:{action,title:{id:Number(item.id||item.tmdb_id),type:item.type||item.media_type||currentType,name:item.name||item.title||titleName(item),overview:item.overview||"",poster_path:item.poster_path||null,backdrop_path:item.backdrop_path||null,release_date:item.release_date||null,rating:Number(item.rating??item.average_rating??item.vote_average??0)}}});
+  if(error)throw error;if(data?.error)throw Error(data.error);
+  if(msg)msg.textContent=action==="add"?"Added to your watchlist.":"Removed from your watchlist.";
+  if(btn)btn.textContent=action==="add"?"Remove from Watchlist":"Add to Watchlist";
+  await loadWatchlist();
+ }catch(e){console.error(e);if(msg)msg.textContent=e.message||"Could not update watchlist.";}
+ finally{if(btn)btn.disabled=false;}
 }
+document.getElementById("watchlistButton").onclick=()=>changeWatchlist(document.getElementById("watchlistButton").textContent.startsWith("Remove")?"remove":"add");
 
-if(!item)return;
-
-const btn=document.getElementById("watchlistButton");
-
-if(btn)btn.disabled=true;
-
-if(msg)msg.textContent="Saving...";
-
-try{
-
-const {data,error}=await db.functions.invoke(
-"watchlist-manager",
-{
-body:{
-action,
-title:{
-id:Number(item.id||item.tmdb_id),
-type:item.type||item.media_type||currentType,
-name:item.name||item.title||titleName(item),
-overview:item.overview||"",
-poster_path:item.poster_path||null,
-backdrop_path:item.backdrop_path||null,
-release_date:item.release_date||null,
-rating:Number(item.rating??item.average_rating??item.vote_average??0)
-}
-}
-}
-);
-
-if(error)throw error;
-if(data?.error)throw Error(data.error);
-
-if(msg){
-msg.textContent=action==="add"
-?"Added to your watchlist."
-:"Removed from your watchlist.";
-}
-
-if(btn){
-btn.textContent=action==="add"
-?"Remove from Watchlist"
-:"Add to Watchlist";
-}
-
-await loadWatchlist();
-
-}catch(e){
-
-console.error(e);
-
-if(msg){
-msg.textContent=e.message||"Could not update watchlist.";
-}
-
-}finally{
-
-if(btn)btn.disabled=false;
-
-}
-
-}
-
-document.getElementById("watchlistButton").onclick=()=>{
-changeWatchlist(
-document.getElementById("watchlistButton").textContent.startsWith("Remove")
-?"remove":"add"
-);
-};
-
-// LOAD WATCHLIST
 async function loadWatchlist(){
-
-const box=document.getElementById("watchlistList");
-
-if(!currentUser){
-box.innerHTML='<div class="status">Log in to see your saved titles.</div>';
-return;
+ const box=document.getElementById("watchlistList");
+ if(!currentUser){box.innerHTML='<div class="status">Log in to see your saved titles.</div>';return;}
+ box.innerHTML='<div class="status">Loading your watchlist...</div>';
+ const {data,error}=await db.from("watchlist").select("title_id,titles!inner(tmdb_id,media_type,name,overview,poster_path,backdrop_path,release_date,average_rating)").eq("user_id",currentUser.id).order("added_at",{ascending:false});
+ if(error){console.error(error);box.innerHTML='<div class="status">Could not load watchlist: '+error.message+'</div>';return;}
+ box.innerHTML="";
+ if(!data?.length){box.innerHTML='<div class="status">Your watchlist is empty. Open a title and tap Add to Watchlist.</div>';return;}
+ data.forEach(row=>{const t=row.titles;box.appendChild(cardFor({...t,id:t.tmdb_id,media_type:t.media_type},true));});
 }
-
-box.innerHTML='<div class="status">Loading your watchlist...</div>';
-
-const {data,error}=await db
-.from("watchlist")
-.select("title_id,titles!inner(tmdb_id,media_type,name,overview,poster_path,backdrop_path,release_date,average_rating)")
-.eq("user_id",currentUser.id)
-.order("added_at",{ascending:false});
-
-if(error){
-console.error(error);
-box.innerHTML='<div class="status">Could not load watchlist: '+error.message+'</div>';
-return;
-}
-
-box.innerHTML="";
-
-if(!data?.length){
-box.innerHTML='<div class="status">Your watchlist is empty. Open a title and tap Add to Watchlist.</div>';
-return;
-}
-
-data.forEach(row=>{
-const t=row.titles;
-box.appendChild(cardFor({
-...t,
-id:t.tmdb_id,
-media_type:t.media_type
-},true));
-});
-
-}
-
-// MOVIE AND TV TABS
 document.getElementById("movieTab").onclick=function(){
-
-currentType="movie";
-currentGenre="all";
-currentQuery="";
-document.getElementById("search").value="";
-
-this.classList.add("active");
-document.getElementById("tvTab").classList.remove("active");
-
-loadMovies();
-
+ currentType="movie";currentGenre="all";currentQuery="";document.getElementById("search").value="";
+ this.classList.add("active");document.getElementById("tvTab").classList.remove("active");loadMovies();
 };
-
 document.getElementById("tvTab").onclick=function(){
-
-currentType="tv";
-currentGenre="all";
-currentQuery="";
-document.getElementById("search").value="";
-
-this.classList.add("active");
-document.getElementById("movieTab").classList.remove("active");
-
-loadMovies();
-
+ currentType="tv";currentGenre="all";currentQuery="";document.getElementById("search").value="";
+ this.classList.add("active");document.getElementById("movieTab").classList.remove("active");loadMovies();
 };
-
-// GENRE FILTER
-document.querySelectorAll("#categoriesList button").forEach(b=>{
-
-b.onclick=function(){
-
-document.querySelectorAll("#categoriesList button")
-.forEach(x=>x.classList.remove("active"));
-
-this.classList.add("active");
-
-currentGenre=this.dataset.id;
-
-loadMovies();
-
-};
-
+document.querySelectorAll("#categoriesList button").forEach(b=>b.onclick=function(){
+ document.querySelectorAll("#categoriesList button").forEach(x=>x.classList.remove("active"));
+ this.classList.add("active");currentGenre=this.dataset.id;loadMovies();
 });
-
-// SEARCH
 let searchTimer;
-
 document.getElementById("search").oninput=function(){
-
-clearTimeout(searchTimer);
-
-searchTimer=setTimeout(()=>{
-currentQuery=this.value.trim();
-loadMovies();
-},400);
-
+ clearTimeout(searchTimer);searchTimer=setTimeout(()=>{currentQuery=this.value.trim();loadMovies();},400);
 };
+document.getElementById("loadMore").onclick=()=>{if(!loading){currentPage++;loadMovies(true);}};
 
-document.getElementById("loadMore").onclick=()=>{
-if(!loading){
-currentPage++;
-loadMovies(true);
-}
-};
-
-// AUTHENTICATION
 function openAuth(mode){
+ authMode=mode;
+ document.getElementById("authHeading").textContent=mode==="signup"?"Create your CineVault account":"Welcome back";
+ document.getElementById("authSubtext").textContent=mode==="signup"?"Join CineVault with your email address.":"Log in to your CineVault account.";
+ document.getElementById("nameField").style.display=mode==="signup"?"block":"none";
+ document.getElementById("authPassword").autocomplete=mode==="signup"?"new-password":"current-password";
+ document.getElementById("authSubmit").textContent=mode==="signup"?"Create account":"Log in";
+ document.getElementById("switchMode").innerHTML=mode==="signup"
+  ?'Already have an account? <button type="button" id="switchAuthMode">Log in</button>'
+  :'New to CineVault? <button type="button" id="switchAuthMode">Create an account</button>';
+ document.getElementById("switchAuthMode").onclick=()=>openAuth(mode==="signup"?"login":"signup");
+ document.getElementById("authMessage").textContent="";
+ document.getElementById("authModal").style.display="block";
+}
+function closeAuth(){document.getElementById("authModal").style.display="none";}
+function closeProfile(){document.getElementById("profileModal").style.display="none";}
+document.getElementById("authModal").onclick=e=>{if(e.target.id==="authModal")closeAuth();};
+document.getElementById("profileModal").onclick=e=>{if(e.target.id==="profileModal")closeProfile();};
 
-authMode=mode;
-
-document.getElementById("authHeading").textContent=
-mode==="signup"?"Create your CineVault account":"Welcome back";
-
-document.getElementById("authSubtext").textContent=
-mode==="signup"
-?"Join CineVault with your email address."
-:"Log in to your CineVault account.";
-
-document.getElementById("nameField").style.display=
-mode==="signup"?"block":"none";
-
-document.getElementById("authPassword").autocomplete=
-mode==="signup"?"new-password":"current-password";
-
-document.getElementById("authSubmit").textContent=
-mode==="signup"?"Create account":"Log in";
-
-document.getElementById("switchMode").innerHTML=
-mode==="signup"
-?'Already have an account? <button type="button" id="switchAuthMode">Log in</button>'
-:'New to CineVault? <button type="button" id="switchAuthMode">Create an account</button>';
-
-document.getElementById("switchAuthMode").onclick=()=>{
-openAuth(mode==="signup"?"login":"signup");
+document.getElementById("authForm").onsubmit=async e=>{
+ e.preventDefault();
+ const msg=document.getElementById("authMessage"),email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value,name=document.getElementById("displayName").value.trim(),submit=document.getElementById("authSubmit");
+ submit.disabled=true;msg.textContent="Please wait...";
+ try{
+  if(authMode==="signup"){
+   if(!name)throw Error("Please enter a display name.");
+   const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:location.origin+location.pathname}});
+   if(error)throw error;
+   if(data.session){await refreshAccount();msg.textContent="Account created.";setTimeout(closeAuth,700);}
+   else msg.textContent="Account created. Check your email to confirm.";
+  }else{
+   const {error}=await db.auth.signInWithPassword({email,password});
+   if(error)throw error;await refreshAccount();msg.textContent="Login successful.";setTimeout(closeAuth,500);
+  }
+ }catch(err){msg.textContent=err.message||"Something went wrong.";}
+ finally{submit.disabled=false;}
 };
-
-document.getElementById("authMessage").textContent="";
-
-document.getElementById("authModal").style.display="block";
-
+function renderAccountUI(){
+ const area=document.getElementById("authActions");
+ if(currentUser){
+  const name=currentUser.user_metadata?.display_name||currentUser.email||"My account";
+  area.innerHTML='<span class="account-name"></span><button class="dark" id="profileButton">My profile</button>';
+  area.querySelector(".account-name").textContent=name;
+  document.getElementById("profileButton").onclick=async()=>{
+   const {data}=await db.from("profiles").select("display_name").eq("id",currentUser.id).maybeSingle();
+   document.getElementById("profileName").value=data?.display_name||currentUser.user_metadata?.display_name||"";
+   document.getElementById("profileModal").style.display="block";
+  };
+ }else{
+  area.innerHTML='<button class="dark" id="loginButton">Log in</button><button class="red" id="signupButton">Sign up</button>';
+  document.getElementById("loginButton").onclick=()=>openAuth("login");
+  document.getElementById("signupButton").onclick=()=>openAuth("signup");
+ }
 }
-
-function closeAuth(){
-document.getElementById("authModal").style.display="none";
-}
-function closeProfile(){
-  const modal = document.getElementById("profileModal");
-  if(modal) modal.classList.remove("show");
-  if(modal) modal.style.display = "none";
-}
-
-async function saveProfile(){
-  if(!currentUser){
-    alert("Please sign in first.");
-    return;
-  }
-
-  const nameInput =
-    document.getElementById("profileName") ||
-    document.getElementById("displayName");
-
-  const name = nameInput?.value.trim();
-
-  if(!name){
-    alert("Enter your display name.");
-    return;
-  }
-
-  try{
-    const {error} = await db
-      .from("profiles")
-      .upsert({
-        id: currentUser.id,
-        display_name: name
-      });
-
-    if(error) throw error;
-
-    await db.auth.updateUser({
-      data: {display_name: name}
-    });
-
-    alert("Profile updated successfully.");
-    closeProfile();
-    await refreshAccount();
-
-  }catch(error){
-    console.error("Profile error:", error);
-    alert("Could not save your profile: " + error.message);
-  }
-}
-
-async function signOut(){
-  try{
-    const {error} = await db.auth.signOut();
-
-    if(error) throw error;
-
-    currentUser = null;
-    await refreshAccount();
-
-    const watchlist = document.getElementById("watchlistGrid");
-    if(watchlist) watchlist.innerHTML = "";
-
-    alert("You have signed out.");
-
-  }catch(error){
-    console.error("Sign out error:", error);
-    alert("Sign out failed: " + error.message);
-  }
-}
-
 async function refreshAccount(){
-  const {data, error} = await db.auth.getUser();
-
-  if(error){
-    console.error("Account error:", error);
-    return;
-  }
-
-  currentUser = data.user;
-
-  const actions = document.getElementById("authActions");
-
-  if(actions){
-    if(currentUser){
-      const name =
-        currentUser.user_metadata?.display_name ||
-        currentUser.email?.split("@")[0] ||
-        "My Account";
-
-      actions.innerHTML = `
-        <button onclick="openProfile()">${name}</button>
-        <button onclick="signOut()">Sign Out</button>
-      `;
-    }else{
-      actions.innerHTML = `
-        <button onclick="openAuth('login')">Login</button>
-        <button onclick="openAuth('signup')">Sign Up</button>
-      `;
-    }
-  }
+ const {data:{user}}=await db.auth.getUser();currentUser=user;renderAccountUI();await loadWatchlist();
 }
-
-function openProfile(){
-  if(!currentUser){
-    openAuth("login");
-    return;
-  }
-
-  const modal = document.getElementById("profileModal");
-  const input = document.getElementById("profileName");
-
-  if(input){
-    input.value =
-      currentUser.user_metadata?.display_name ||
-      currentUser.email?.split("@")[0] ||
-      "";
-  }
-
-  if(modal){
-    modal.classList.add("show");
-    modal.style.display = "flex";
-  }
+async function saveProfile(){
+ if(!currentUser)return;
+ const name=document.getElementById("profileName").value.trim(),msg=document.getElementById("profileMessage");
+ if(!name){msg.textContent="Enter a display name.";return;}
+ const {error}=await db.from("profiles").update({display_name:name}).eq("id",currentUser.id);
+ if(error){msg.textContent=error.message;return;}
+ const {error:metaError}=await db.auth.updateUser({data:{display_name:name}});
+ if(metaError){msg.textContent=metaError.message;return;}
+ msg.textContent="Profile updated.";await refreshAccount();
 }
-
-const authForm = document.getElementById("authForm");
-
-if(authForm){
-  authForm.addEventListener("submit", async function(event){
-    event.preventDefault();
-
-    const email =
-      document.getElementById("authEmail")?.value.trim();
-
-    const password =
-      document.getElementById("authPassword")?.value;
-
-    const name =
-      document.getElementById("authName")?.value.trim() ||
-      document.getElementById("displayName")?.value.trim();
-
-    const message = document.getElementById("authMessage");
-    const submitButton = authForm.querySelector('button[type="submit"]');
-
-    if(!email || !password){
-      if(message) message.textContent = "Enter your email and password.";
-      return;
-    }
-
-    if(submitButton) submitButton.disabled = true;
-    if(message) message.textContent = "Please wait...";
-
-    try{
-      let result;
-
-      if(authMode === "signup"){
-        result = await db.auth.signUp({
-          email,
-          password,
-          options:{
-            data:{
-              display_name: name || email.split("@")[0]
-            }
-          }
-        });
-      }else{
-        result = await db.auth.signInWithPassword({
-          email,
-          password
-        });
-      }
-
-      if(result.error) throw result.error;
-
-      if(authMode === "signup" && !result.data.session){
-        if(message){
-          message.textContent =
-            "Account created. Check your email to confirm your account.";
-        }
-        return;
-      }
-
-      currentUser = result.data.user;
-
-      if(message) message.textContent = "Success!";
-
-      closeAuth();
-      await refreshAccount();
-      await loadWatchlist();
-
-    }catch(error){
-      console.error("Authentication error:", error);
-
-      if(message){
-        message.textContent = error.message || "Something went wrong.";
-      }
-    }finally{
-      if(submitButton) submitButton.disabled = false;
-    }
-  });
-}
-
-db.auth.onAuthStateChange(async function(event, session){
-  currentUser = session?.user || null;
-
-  await refreshAccount();
-
-  if(currentUser){
-    await loadWatchlist();
-  }
-});
-
-async function startCineVault(){
-  try{
-    const {data, error} = await db.auth.getSession();
-
-    if(error) throw error;
-
-    currentUser = data.session?.user || null;
-
-    await refreshAccount();
-
-    if(currentUser){
-      await loadWatchlist();
-    }
-
-    await loadMovies();
-
-  }catch(error){
-    console.error("CineVault startup error:", error);
-  }
-}
-
-startCineVault();
-
-</script>
-</body>
-</html>
+async function signOut(){
+ const {error}=await db.auth.signOut();
+ if(error){document.getElementById("profileMessage").textContent=error.message;return;}
+ clo

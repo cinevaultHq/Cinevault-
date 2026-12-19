@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineVault - Your Movie Universe</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090909;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #151515;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #e50914;
+}
+
+.logo {
+  color: #e50914;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 12px;
+  font-size: 13px;
+}
+
+.hero {
+  padding: 65px 20px;
+  background: linear-gradient(90deg, #300000, #111);
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+.search {
+  padding: 14px;
+  width: 100%;
+  max-width: 450px;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background: #222;
+  color: white;
+}
+
+h2 {
+  margin: 30px 20px 20px;
+}
+
+.categories {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 0 20px;
+}
+
+.categories button {
+  background: #222;
+  color: white;
+  border: 1px solid #444;
+  padding: 10px 18px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.categories button.active {
+  background: #e50914;
+}
+
+.movies {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  padding: 20px;
+}
+
+.movie {
+  background: #181818;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.poster {
+  height: 190px;
+  background: linear-gradient(145deg, #450000, #151515);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ff5555;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.movie-info {
+  padding: 12px;
+}
+
+.movie-info p {
+  color: #aaa;
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+.movie-info button {
+  background: #e50914;
+  color: white;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  border-radius: 4px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #151515;
+  color: #888;
+  margin-top: 30px;
+}
+
+@media (min-width: 700px) {
+  .movies {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CINEVAULT</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#movies">Movies</a>
+    <a href="#categories">Categories</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Your Movie Universe.</h1>
+  <p>Discover movies, anime and television series.</p>
+  <input
+    class="search"
+    id="search"
+    type="text"
+    placeholder="Search for movies..."
+  >
+</section>
+
+<h2 id="categories">Explore Categories</h2>
+
+<div class="categories">
+  <button class="active" onclick="filterMovies('All',this)">All</button>
+  <button onclick="filterMovies('Action',this)">Action</button>
+  <button onclick="filterMovies('Anime',this)">Anime</button>
+  <button onclick="filterMovies('Korean',this)">Korean</button>
+  <button onclick="filterMovies('Nollywood',this)">Nollywood</button>
+  <button onclick="filterMovies('Romance',this)">Romance</button>
+</div>
+
+<h2 id="movies">Latest Movies</h2>
+
+<div class="movies" id="movieList">
+
+  <div class="movie" data-category="Action">
+    <div class="poster">CV</div>
+    <div class="movie-info">
+      <h3>Movie One</h3>
+      <p>Action • Coming Soon</p>
+      <button onclick="showMessage()">Coming Soon</button>
+    </div>
+  </div>
+
+  <div class="movie" data-category="Anime">
+    <div class="poster">CV</div>
+    <div class="movie-info">
+      <h3>Anime Collection</h3>
+      <p>Anime • Coming Soon</p>
+      <button onclick="showMessage()">Coming Soon</button>
+    </div>
+  </div>
+
+  <div class="movie" data-category="Korean">
+    <div class="poster">CV</div>
+    <div class="movie-info">
+      <h3>Korean Collection</h3>
+      <p>Korean • Coming Soon</p>
+      <button onclick="showMessage()">Coming Soon</button>
+    </div>
+  </div>
+
+  <div class="movie" data-category="Nollywood">
+    <div class="poster">CV</div>
+    <div class="movie-info">
+      <h3>Nollywood Collection</h3>
+      <p>Nollywood • Coming Soon</p>
+      <button onclick="showMessage()">Coming Soon</button>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <h3 class="logo">CINEVAULT</h3>
+  <p>Your Movie Universe.</p>
+  <p>© 2026 CineVault. All rights reserved.</p>
+</footer>
+
+<script>
+function showMessage() {
+  alert("Movie coming soon!");
+}
+
+function filterMovies(category, button) {
+  document.querySelectorAll('.categories button')
+    .forEach(b => b.classList.remove('active'));
+
+  button.classList.add('active');
+
+  document.querySelectorAll('.movie').forEach(movie => {
+    movie.style.display =
+      category === 'All' ||
+      movie.dataset.category === category
+      ? ''
+      : 'none';
+  });
+}
+
+document.getElementById('search').addEventListener('input', function() {
+  let query = this.value.toLowerCase();
+
+  document.querySelectorAll('.movie').forEach(movie => {
+    movie.style.display =
+      movie.innerText.toLowerCase().includes(query)
+      ? ''
+      : 'none';
+  });
+});
+</script>
+
+</body>
+</html>

@@ -6,259 +6,305 @@
 <title>CineVault - Your Movie Universe</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background: #090909;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  background: #151515;
-  padding: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 2px solid #e50914;
-}
-
-.logo {
-  color: #e50914;
-  font-size: 25px;
-  font-weight: bold;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 12px;
-  font-size: 13px;
-}
-
-.hero {
-  padding: 65px 20px;
-  background: linear-gradient(90deg, #300000, #111);
-}
-
-.hero h1 {
-  font-size: 36px;
-  margin-bottom: 15px;
-}
-
-.hero p {
-  color: #ccc;
-  margin-bottom: 20px;
-}
-
-.search {
-  padding: 14px;
-  width: 100%;
-  max-width: 450px;
-  border: 1px solid #555;
-  border-radius: 6px;
-  background: #222;
-  color: white;
-}
-
-h2 {
-  margin: 30px 20px 20px;
-}
-
-.categories {
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  padding: 0 20px;
-}
-
-.categories button {
-  background: #222;
-  color: white;
-  border: 1px solid #444;
-  padding: 10px 18px;
-  border-radius: 20px;
-  white-space: nowrap;
-}
-
-.categories button.active {
-  background: #e50914;
-}
-
-.movies {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-  padding: 20px;
-}
-
-.movie {
-  background: #181818;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.poster {
-  height: 190px;
-  background: linear-gradient(145deg, #450000, #151515);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #ff5555;
-  font-size: 24px;
-  font-weight: bold;
-}
-
-.movie-info {
-  padding: 12px;
-}
-
-.movie-info p {
-  color: #aaa;
-  font-size: 12px;
-  margin: 8px 0;
-}
-
-.movie-info button {
-  background: #e50914;
-  color: white;
-  border: none;
-  padding: 10px;
-  width: 100%;
-  border-radius: 4px;
-}
-
-footer {
-  text-align: center;
-  padding: 30px;
-  background: #151515;
-  color: #888;
-  margin-top: 30px;
-}
-
-@media (min-width: 700px) {
-  .movies {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#090909;color:white;font-family:Arial,sans-serif}
+header{background:#151515;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e50914;position:sticky;top:0;z-index:10}
+.logo{color:#e50914;font-size:25px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{padding:65px 5%;background:linear-gradient(90deg,#300000,#111),#111}
+.hero h1{font-size:clamp(30px,6vw,48px);margin-bottom:15px}
+.hero p{color:#ccc;margin-bottom:20px}
+.search{padding:15px;width:100%;max-width:500px;border:1px solid #555;border-radius:6px;background:#222;color:white;font-size:15px}
+.section-title{margin:30px 5% 18px}
+.categories{display:flex;gap:10px;overflow-x:auto;padding:0 5% 10px}
+.categories button,.toggle button{background:#222;color:white;border:1px solid #444;padding:10px 17px;border-radius:20px;white-space:nowrap;cursor:pointer}
+.categories button.active,.toggle button.active{background:#e50914;border-color:#e50914}
+.toggle{display:flex;gap:10px;margin:0 5% 15px}
+.movies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding:0 5%}
+.movie{background:#181818;border-radius:8px;overflow:hidden;cursor:pointer;transition:.2s}
+.movie:hover{transform:translateY(-4px)}
+.poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:#222;display:block}
+.movie-info{padding:12px}
+.movie-info h3{font-size:15px;line-height:1.4}
+.movie-info p{color:#aaa;font-size:12px;margin:8px 0}
+.rating{color:#f5c518}
+.status{text-align:center;color:#aaa;padding:35px}
+.load-more{display:block;margin:25px auto;background:#e50914;color:white;border:0;padding:13px 25px;border-radius:5px;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:30;overflow-y:auto;padding:25px}
+.modal-content{max-width:650px;margin:30px auto;background:#181818;border-radius:10px;overflow:hidden}
+.modal-backdrop{width:100%;max-height:280px;object-fit:cover;background:#222}
+.modal-body{padding:20px}
+.modal-body h2{margin-bottom:12px}
+.modal-body p{color:#ccc;line-height:1.6;margin:12px 0}
+.close{float:right;background:#e50914;color:white;border:0;padding:9px 14px;border-radius:4px;cursor:pointer}
+footer{text-align:center;padding:35px 15px;background:#151515;color:#888;margin-top:40px}
+footer p{margin-top:10px;font-size:12px}
+@media(min-width:700px){.movies{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
+@media(min-width:1100px){.movies{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">CINEVAULT</div>
-  <nav>
-    <a href="#">Home</a>
-    <a href="#movies">Movies</a>
-    <a href="#categories">Categories</a>
-  </nav>
+<div class="logo">CINEVAULT</div>
+<nav>
+<a href="#">Home</a>
+<a href="#movies">Movies</a>
+<a href="#categories">Categories</a>
+</nav>
 </header>
 
 <section class="hero">
-  <h1>Your Movie Universe.</h1>
-  <p>Discover movies, anime and television series.</p>
-  <input
-    class="search"
-    id="search"
-    type="text"
-    placeholder="Search for movies..."
-  >
+<h1>Your Movie Universe.</h1>
+<p>Discover movies, anime and television series.</p>
+<input class="search" id="search" placeholder="Search movies and TV shows...">
 </section>
 
-<h2 id="categories">Explore Categories</h2>
-
-<div class="categories">
-  <button class="active" onclick="filterMovies('All',this)">All</button>
-  <button onclick="filterMovies('Action',this)">Action</button>
-  <button onclick="filterMovies('Anime',this)">Anime</button>
-  <button onclick="filterMovies('Korean',this)">Korean</button>
-  <button onclick="filterMovies('Nollywood',this)">Nollywood</button>
-  <button onclick="filterMovies('Romance',this)">Romance</button>
+<h2 class="section-title" id="categories">Explore Genres</h2>
+<div class="categories" id="categoriesList">
+<button class="active" data-id="all">All</button>
+<button data-id="28">Action</button>
+<button data-id="12">Adventure</button>
+<button data-id="16">Animation</button>
+<button data-id="35">Comedy</button>
+<button data-id="18">Drama</button>
+<button data-id="27">Horror</button>
+<button data-id="10749">Romance</button>
+<button data-id="878">Sci-Fi</button>
+<button data-id="53">Thriller</button>
 </div>
 
-<h2 id="movies">Latest Movies</h2>
+<h2 class="section-title" id="movies">Discover</h2>
+
+<div class="toggle">
+<button class="active" id="movieTab">Movies</button>
+<button id="tvTab">TV Shows</button>
+</div>
 
 <div class="movies" id="movieList">
+<div class="status">Loading movies...</div>
+</div>
 
-  <div class="movie" data-category="Action">
-    <div class="poster">CV</div>
-    <div class="movie-info">
-      <h3>Movie One</h3>
-      <p>Action • Coming Soon</p>
-      <button onclick="showMessage()">Coming Soon</button>
-    </div>
-  </div>
+<button class="load-more" id="loadMore">Load More</button>
 
-  <div class="movie" data-category="Anime">
-    <div class="poster">CV</div>
-    <div class="movie-info">
-      <h3>Anime Collection</h3>
-      <p>Anime • Coming Soon</p>
-      <button onclick="showMessage()">Coming Soon</button>
-    </div>
-  </div>
-
-  <div class="movie" data-category="Korean">
-    <div class="poster">CV</div>
-    <div class="movie-info">
-      <h3>Korean Collection</h3>
-      <p>Korean • Coming Soon</p>
-      <button onclick="showMessage()">Coming Soon</button>
-    </div>
-  </div>
-
-  <div class="movie" data-category="Nollywood">
-    <div class="poster">CV</div>
-    <div class="movie-info">
-      <h3>Nollywood Collection</h3>
-      <p>Nollywood • Coming Soon</p>
-      <button onclick="showMessage()">Coming Soon</button>
-    </div>
-  </div>
-
+<div class="modal" id="modal">
+<div class="modal-content">
+<img class="modal-backdrop" id="detailImage" alt="">
+<div class="modal-body">
+<button class="close" onclick="closeModal()">Close</button>
+<h2 id="detailTitle"></h2>
+<p id="detailRating"></p>
+<p id="detailOverview"></p>
+<p id="detailDate"></p>
+</div>
+</div>
 </div>
 
 <footer>
-  <h3 class="logo">CINEVAULT</h3>
-  <p>Your Movie Universe.</p>
-  <p>© 2026 CineVault. All rights reserved.</p>
+<h3 class="logo">CINEVAULT</h3>
+<p>Your Movie Universe.</p>
+<p>Movie information and images provided by TMDB.</p>
+<p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+<p>© 2026 CineVault. All rights reserved.</p>
 </footer>
 
 <script>
-function showMessage() {
-  alert("Movie coming soon!");
+const API = "https://ljhtufxwuxtkpxjacydc.supabase.co/functions/v1/tmdb-catalog";
+const IMAGE = "https://image.tmdb.org/t/p/w500";
+const BACKDROP = "https://image.tmdb.org/t/p/w1280";
+
+let currentType = "movie";
+let currentPage = 1;
+let currentGenre = "all";
+let currentQuery = "";
+let loading = false;
+
+const list = document.getElementById("movieList");
+
+async function getData(params) {
+  const url = API + "?" + new URLSearchParams(params);
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error("Unable to load movie information.");
+  }
+
+  return response.json();
 }
 
-function filterMovies(category, button) {
-  document.querySelectorAll('.categories button')
-    .forEach(b => b.classList.remove('active'));
+function renderMovies(movies, append = false) {
+  if (!append) list.innerHTML = "";
 
-  button.classList.add('active');
+  if (!movies.length && !append) {
+    list.innerHTML = '<div class="status">No results found.</div>';
+    return;
+  }
 
-  document.querySelectorAll('.movie').forEach(movie => {
-    movie.style.display =
-      category === 'All' ||
-      movie.dataset.category === category
-      ? ''
-      : 'none';
+  movies.forEach(movie => {
+    const title = movie.title || movie.name || "Untitled";
+    const date = movie.release_date || movie.first_air_date || "Release date unavailable";
+    const poster = movie.poster_path
+      ? IMAGE + movie.poster_path
+      : "";
+
+    const card = document.createElement("div");
+    card.className = "movie";
+
+    card.innerHTML = `
+      <img class="poster" src="${poster}" alt="" loading="lazy">
+      <div class="movie-info">
+        <h3></h3>
+        <p></p>
+        <p class="rating">★ ${Number(movie.vote_average || 0).toFixed(1)}/10</p>
+      </div>
+    `;
+
+    card.querySelector("h3").textContent = title;
+    card.querySelector(".movie-info p").textContent = date;
+
+    card.onclick = () => showDetails(movie.id);
+
+    list.appendChild(card);
   });
 }
 
-document.getElementById('search').addEventListener('input', function() {
-  let query = this.value.toLowerCase();
+async function loadMovies(append = false) {
+  if (loading) return;
 
-  document.querySelectorAll('.movie').forEach(movie => {
-    movie.style.display =
-      movie.innerText.toLowerCase().includes(query)
-      ? ''
-      : 'none';
-  });
+  loading = true;
+
+  if (!append) {
+    currentPage = 1;
+    list.innerHTML = '<div class="status">Loading movies...</div>';
+  }
+
+  try {
+    let data;
+
+    if (currentQuery) {
+      data = await getData({
+        action: "search",
+        query: currentQuery,
+        type: currentType,
+        page: currentPage
+      });
+    } else {
+      data = await getData({
+        action: "popular",
+        type: currentType,
+        page: currentPage
+      });
+    }
+
+    let results = data.results || [];
+
+    if (currentGenre !== "all") {
+      results = results.filter(item =>
+        (item.genre_ids || []).includes(Number(currentGenre))
+      );
+    }
+
+    renderMovies(results, append);
+  } catch (error) {
+    if (!append) {
+      list.innerHTML = '<div class="status">Could not load movies. Please try again.</div>';
+    }
+    console.error(error);
+  } finally {
+    loading = false;
+  }
+}
+
+async function showDetails(id) {
+  try {
+    const data = await getData({
+      action: "details",
+      id: id,
+      type: currentType
+    });
+
+    document.getElementById("detailTitle").textContent =
+      data.title || data.name || "Untitled";
+
+    document.getElementById("detailRating").textContent =
+      "★ " + Number(data.vote_average || 0).toFixed(1) + "/10";
+
+    document.getElementById("detailOverview").textContent =
+      data.overview || "No description available.";
+
+    document.getElementById("detailDate").textContent =
+      "Release: " + (data.release_date || data.first_air_date || "Unknown");
+
+    document.getElementById("detailImage").src =
+      data.backdrop_path
+        ? BACKDROP + data.backdrop_path
+        : "";
+
+    document.getElementById("modal").style.display = "block";
+  } catch (error) {
+    alert("Could not load movie details. Try again.");
+  }
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+document.getElementById("modal").onclick = function(event) {
+  if (event.target === this) closeModal();
+};
+
+document.getElementById("movieTab").onclick = function() {
+  currentType = "movie";
+  currentGenre = "all";
+  currentQuery = "";
+  document.getElementById("search").value = "";
+  document.getElementById("movieTab").classList.add("active");
+  document.getElementById("tvTab").classList.remove("active");
+  loadMovies();
+};
+
+document.getElementById("tvTab").onclick = function() {
+  currentType = "tv";
+  currentGenre = "all";
+  currentQuery = "";
+  document.getElementById("search").value = "";
+  document.getElementById("tvTab").classList.add("active");
+  document.getElementById("movieTab").classList.remove("active");
+  loadMovies();
+};
+
+document.querySelectorAll("#categoriesList button").forEach(button => {
+  button.onclick = function() {
+    document.querySelectorAll("#categoriesList button")
+      .forEach(b => b.classList.remove("active"));
+
+    this.classList.add("active");
+    currentGenre = this.dataset.id;
+    currentPage = 1;
+    loadMovies();
+  };
 });
+
+let searchTimer;
+
+document.getElementById("search").addEventListener("input", function() {
+  clearTimeout(searchTimer);
+
+  searchTimer = setTimeout(() => {
+    currentQuery = this.value.trim();
+    currentPage = 1;
+    loadMovies();
+  }, 450);
+});
+
+document.getElementById("loadMore").onclick = function() {
+  currentPage++;
+  loadMovies(true);
+};
+
+loadMovies();
 </script>
 
 </body>

@@ -760,5 +760,237 @@ document.getElementById("authModal").style.display="block";
 function closeAuth(){
 document.getElementById("authModal").style.display="none";
 }
+function closeProfile(){
+  const modal = document.getElementById("profileModal");
+  if(modal) modal.classList.remove("show");
+  if(modal) modal.style.display = "none";
+}
 
-function closeProfil
+async function saveProfile(){
+  if(!currentUser){
+    alert("Please sign in first.");
+    return;
+  }
+
+  const nameInput =
+    document.getElementById("profileName") ||
+    document.getElementById("displayName");
+
+  const name = nameInput?.value.trim();
+
+  if(!name){
+    alert("Enter your display name.");
+    return;
+  }
+
+  try{
+    const {error} = await db
+      .from("profiles")
+      .upsert({
+        id: currentUser.id,
+        display_name: name
+      });
+
+    if(error) throw error;
+
+    await db.auth.updateUser({
+      data: {display_name: name}
+    });
+
+    alert("Profile updated successfully.");
+    closeProfile();
+    await refreshAccount();
+
+  }catch(error){
+    console.error("Profile error:", error);
+    alert("Could not save your profile: " + error.message);
+  }
+}
+
+async function signOut(){
+  try{
+    const {error} = await db.auth.signOut();
+
+    if(error) throw error;
+
+    currentUser = null;
+    await refreshAccount();
+
+    const watchlist = document.getElementById("watchlistGrid");
+    if(watchlist) watchlist.innerHTML = "";
+
+    alert("You have signed out.");
+
+  }catch(error){
+    console.error("Sign out error:", error);
+    alert("Sign out failed: " + error.message);
+  }
+}
+
+async function refreshAccount(){
+  const {data, error} = await db.auth.getUser();
+
+  if(error){
+    console.error("Account error:", error);
+    return;
+  }
+
+  currentUser = data.user;
+
+  const actions = document.getElementById("authActions");
+
+  if(actions){
+    if(currentUser){
+      const name =
+        currentUser.user_metadata?.display_name ||
+        currentUser.email?.split("@")[0] ||
+        "My Account";
+
+      actions.innerHTML = `
+        <button onclick="openProfile()">${name}</button>
+        <button onclick="signOut()">Sign Out</button>
+      `;
+    }else{
+      actions.innerHTML = `
+        <button onclick="openAuth('login')">Login</button>
+        <button onclick="openAuth('signup')">Sign Up</button>
+      `;
+    }
+  }
+}
+
+function openProfile(){
+  if(!currentUser){
+    openAuth("login");
+    return;
+  }
+
+  const modal = document.getElementById("profileModal");
+  const input = document.getElementById("profileName");
+
+  if(input){
+    input.value =
+      currentUser.user_metadata?.display_name ||
+      currentUser.email?.split("@")[0] ||
+      "";
+  }
+
+  if(modal){
+    modal.classList.add("show");
+    modal.style.display = "flex";
+  }
+}
+
+const authForm = document.getElementById("authForm");
+
+if(authForm){
+  authForm.addEventListener("submit", async function(event){
+    event.preventDefault();
+
+    const email =
+      document.getElementById("authEmail")?.value.trim();
+
+    const password =
+      document.getElementById("authPassword")?.value;
+
+    const name =
+      document.getElementById("authName")?.value.trim() ||
+      document.getElementById("displayName")?.value.trim();
+
+    const message = document.getElementById("authMessage");
+    const submitButton = authForm.querySelector('button[type="submit"]');
+
+    if(!email || !password){
+      if(message) message.textContent = "Enter your email and password.";
+      return;
+    }
+
+    if(submitButton) submitButton.disabled = true;
+    if(message) message.textContent = "Please wait...";
+
+    try{
+      let result;
+
+      if(authMode === "signup"){
+        result = await db.auth.signUp({
+          email,
+          password,
+          options:{
+            data:{
+              display_name: name || email.split("@")[0]
+            }
+          }
+        });
+      }else{
+        result = await db.auth.signInWithPassword({
+          email,
+          password
+        });
+      }
+
+      if(result.error) throw result.error;
+
+      if(authMode === "signup" && !result.data.session){
+        if(message){
+          message.textContent =
+            "Account created. Check your email to confirm your account.";
+        }
+        return;
+      }
+
+      currentUser = result.data.user;
+
+      if(message) message.textContent = "Success!";
+
+      closeAuth();
+      await refreshAccount();
+      await loadWatchlist();
+
+    }catch(error){
+      console.error("Authentication error:", error);
+
+      if(message){
+        message.textContent = error.message || "Something went wrong.";
+      }
+    }finally{
+      if(submitButton) submitButton.disabled = false;
+    }
+  });
+}
+
+db.auth.onAuthStateChange(async function(event, session){
+  currentUser = session?.user || null;
+
+  await refreshAccount();
+
+  if(currentUser){
+    await loadWatchlist();
+  }
+});
+
+async function startCineVault(){
+  try{
+    const {data, error} = await db.auth.getSession();
+
+    if(error) throw error;
+
+    currentUser = data.session?.user || null;
+
+    await refreshAccount();
+
+    if(currentUser){
+      await loadWatchlist();
+    }
+
+    await loadMovies();
+
+  }catch(error){
+    console.error("CineVault startup error:", error);
+  }
+}
+
+startCineVault();
+
+</script>
+</body>
+</html>

@@ -12,6 +12,7 @@ header{background:#151515;padding:15px 5%;display:flex;align-items:center;justif
 nav,.auth-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 nav a{color:#fff;text-decoration:none;font-size:14px}
 button{cursor:pointer;border:0;border-radius:5px;padding:10px 13px;font-weight:bold}
+button:disabled{opacity:.55;cursor:not-allowed}
 .red{background:#e50914;color:white}.dark{background:#292929;color:white;border:1px solid #555}
 .account-name{font-size:12px;color:#ddd;max-width:120px;overflow:hidden;text-overflow:ellipsis}
 .hero{padding:55px 5%;background:linear-gradient(90deg,#300000,#111)}
@@ -120,9 +121,9 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let currentType="movie",currentPage=1,currentGenre="all",currentQuery="",loading=false,authMode="login",currentUser=null,currentTitle=null;
 const list=document.getElementById("movieList");
 
-async function getData(params){
- const r=await fetch(API+"?"+new URLSearchParams(params));
- if(!r.ok)throw Error("Unable to load catalogue.");
+async function getData(params,signal){
+ const r=await fetch(API+"?"+new URLSearchParams(params),{signal});
+ if(!r.ok)throw Error("Unable to load catalogue. Status: "+r.status);
  return r.json();
 }
 function titleName(x){return x.title||x.name||"Untitled";}
@@ -143,17 +144,59 @@ function renderMovies(items,append=false){
  if(!items.length&&!append){list.innerHTML='<div class="status">No results found.</div>';return;}
  items.forEach(x=>list.appendChild(cardFor(x)));
 }
+
+/* A new tab, genre or search request replaces the previous catalogue request.
+   This prevents a slow old request from blocking or overwriting the new results. */
+let catalogueController=null;
+let catalogueRequest=0;
+
 async function loadMovies(append=false){
- if(loading)return;loading=true;
- if(!append){currentPage=1;list.innerHTML='<div class="status">Loading...</div>';}
+ if(append&&loading)return;
+
+ if(!append){
+  if(catalogueController)catalogueController.abort();
+  currentPage=1;
+ }
+
+ loading=true;
+ const request=++catalogueRequest;
+ const controller=new AbortController();
+ catalogueController=controller;
+ const timeout=setTimeout(()=>controller.abort(),15000);
+
+ if(!append)list.innerHTML='<div class="status">Loading...</div>';
+
  try{
-  const data=currentQuery?await getData({action:"search",query:currentQuery,type:currentType,page:currentPage}):await getData({action:"popular",type:currentType,page:currentPage});
+  const params=currentQuery
+   ?{action:"search",query:currentQuery,type:currentType,page:currentPage}
+   :{action:"popular",type:currentType,page:currentPage};
+
+  const data=await getData(params,controller.signal);
+  if(request!==catalogueRequest)return;
+
   let results=data.results||[];
-  if(currentGenre!=="all")results=results.filter(x=>(x.genre_ids||[]).includes(Number(currentGenre)));
+  if(currentGenre!=="all"){
+   results=results.filter(x=>(x.genre_ids||[]).includes(Number(currentGenre)));
+  }
   renderMovies(results,append);
- }catch(e){if(!append)list.innerHTML='<div class="status">Could not load movies. Try again.</div>';console.error(e);}
- finally{loading=false;}
+ }catch(e){
+  if(request===catalogueRequest){
+   if(e.name==="AbortError"){
+    if(!append)list.innerHTML='<div class="status">Loading timed out. Please try again.</div>';
+   }else{
+    if(!append)list.innerHTML='<div class="status">Could not load movies. Try again.</div>';
+    console.error(e);
+   }
+  }
+ }finally{
+  clearTimeout(timeout);
+  if(request===catalogueRequest){
+   loading=false;
+   catalogueController=null;
+  }
+ }
 }
+
 async function showDetails(id,type=currentType){
  try{
   const d=await getData({action:"details",id,type});
@@ -167,7 +210,7 @@ async function showDetails(id,type=currentType){
   document.getElementById("watchlistButton").textContent="Add to Watchlist";
   document.getElementById("modal").style.display="block";
   if(currentUser)await checkSaved();
- }catch(e){alert("Could not load details. Try again.");}
+ }catch(e){console.error(e);alert("Could not load details. Try again.");}
 }
 function closeModal(){document.getElementById("modal").style.display="none";}
 document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeModal();};
@@ -218,9 +261,15 @@ document.querySelectorAll("#categoriesList button").forEach(b=>b.onclick=functio
 });
 let searchTimer;
 document.getElementById("search").oninput=function(){
- clearTimeout(searchTimer);searchTimer=setTimeout(()=>{currentQuery=this.value.trim();loadMovies();},400);
+ clearTimeout(searchTimer);
+ searchTimer=setTimeout(()=>{currentQuery=this.value.trim();loadMovies();},400);
 };
-document.getElementById("loadMore").onclick=()=>{if(!loading){currentPage++;loadMovies(true);}};
+document.getElementById("loadMore").onclick=()=>{
+ if(!loading){
+  currentPage++;
+  loadMovies(true);
+ }
+};
 
 function openAuth(mode){
  authMode=mode;
@@ -254,7 +303,8 @@ document.getElementById("authForm").onsubmit=async e=>{
    else msg.textContent="Account created. Check your email to confirm.";
   }else{
    const {error}=await db.auth.signInWithPassword({email,password});
-   if(error)throw error;await refreshAccount();msg.textContent="Login successful.";setTimeout(closeAuth,500);
+   if(error)throw error;
+   await refreshAccount();msg.textContent="Login successful.";setTimeout(closeAuth,500);
   }
  }catch(err){msg.textContent=err.message||"Something went wrong.";}
  finally{submit.disabled=false;}
@@ -266,52 +316,11 @@ function renderAccountUI(){
   area.innerHTML='<span class="account-name"></span><button class="dark" id="profileButton">My profile</button>';
   area.querySelector(".account-name").textContent=name;
   document.getElementById("profileButton").onclick=async()=>{
-   const {data}=await db.from("profiles").select("display_name").eq("id",currentUser.id).maybeSingle();
+   const {data,error}=await db.from("profiles").select("display_name").eq("id",currentUser.id).maybeSingle();
+   if(error)console.error(error);
    document.getElementById("profileName").value=data?.display_name||currentUser.user_metadata?.display_name||"";
+   document.getElementById("profileMessage").textContent="";
    document.getElementById("profileModal").style.display="block";
   };
  }else{
-  area.innerHTML='<button class="dark" id="loginButton">Log in</button><button class="red" id="signupButton">Sign up</button>';
-  document.getElementById("loginButton").onclick=()=>openAuth("login");
-  document.getElementById("signupButton").onclick=()=>openAuth("signup");
- }
-}
-async function refreshAccount(){
- const {data:{user}}=await db.auth.getUser();currentUser=user;renderAccountUI();await loadWatchlist();
-}
-async function saveProfile(){
- if(!currentUser)return;
- const name=document.getElementById("profileName").value.trim(),msg=document.getElementById("profileMessage");
- if(!name){msg.textContent="Enter a display name.";return;}
- const {error}=await db.from("profiles").update({display_name:name}).eq("id",currentUser.id);
- if(error){msg.textContent=error.message;return;}
- const {error:metaError}=await db.auth.updateUser({data:{display_name:name}});
- if(metaError){msg.textContent=metaError.message;return;}
- msg.textContent="Profile updated.";await refreshAccount();
-}
-async function signOut(){
- const {error}=await db.auth.signOut();
- if(error){document.getElementById("profileMessage").textContent=error.message;return;}
- async function signOut(){
- const {error}=await db.auth.signOut();
- if(error){
-  document.getElementById("profileMessage").textContent=error.message;
-  return;
- }
- closeProfile();
- currentUser=null;
- renderAccountUI();
- await loadWatchlist();
-}
-
-db.auth.onAuthStateChange((_event,session)=>{
- currentUser=session?.user||null;
- renderAccountUI();
- loadWatchlist();
-});
-
-refreshAccount();
-loadMovies();
-</script>
-</body>
-</html>
+  area.innerHTML='<button class="dark" id="loginButton">Log in</button><button cla

@@ -292,4 +292,26 @@ async function saveProfile(){
 async function signOut(){
  const {error}=await db.auth.signOut();
  if(error){document.getElementById("profileMessage").textContent=error.message;return;}
- clo
+ async function signOut(){
+ const {error}=await db.auth.signOut();
+ if(error){
+  document.getElementById("profileMessage").textContent=error.message;
+  return;
+ }
+ closeProfile();
+ currentUser=null;
+ renderAccountUI();
+ await loadWatchlist();
+}
+
+db.auth.onAuthStateChange((_event,session)=>{
+ currentUser=session?.user||null;
+ renderAccountUI();
+ loadWatchlist();
+});
+
+refreshAccount();
+loadMovies();
+</script>
+</body>
+</html>
